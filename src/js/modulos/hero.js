@@ -33,9 +33,13 @@ export function revelarHero() {
   gsap.set(titulo, { visibility: 'visible' });
 
   // Retrato: máscara abrindo de baixo para cima, com um leve zoom assentando.
+  // A máscara só corta na vertical: na tela larga a foto é ampliada (scale
+  // 1,3 no hero.css) e os ombros passam dos lados do quadro; com inset 0 nas
+  // laterais, o braço ficava cortado até a animação terminar. O -50% sobra
+  // para a foto ampliada mais o zoom da entrada.
   const img = retrato.querySelector('img');
   gsap.set(retrato, { opacity: 1 });
-  gsap.fromTo(retrato, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: dur.longa, ease: ease.cortina, clearProps: 'clipPath' });
+  gsap.fromTo(retrato, { clipPath: 'inset(100% -50% 0% -50%)' }, { clipPath: 'inset(0% -50% 0% -50%)', duration: dur.longa, ease: ease.cortina, clearProps: 'clipPath' });
   gsap.fromTo(img, { scale: 1.08, yPercent: 4 }, { scale: 1, yPercent: 0, duration: dur.longa * 1.2, ease: ease.saida });
 
   gsap.fromTo(

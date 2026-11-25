@@ -341,11 +341,6 @@
     text-align: start;
   }
 
-  /* A segunda linha entra recuada uma coluna, em escada. */
-  .hero__linha--recuo {
-    padding-inline-start: calc((100% + var(--grade-calha)) / 7);
-  }
-
   .hero__subtitulo {
     grid-column: 1 / span 4;
     grid-row: 4;

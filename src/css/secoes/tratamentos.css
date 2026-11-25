@@ -258,32 +258,34 @@
 }
 
 /* Equivalente no toque: a linha que passa pelo centro da tela desliza,
-   ganha o traço champanhe e mostra a miniatura no lugar da área. */
-.procedimento.is-active::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.procedimento.is-active .procedimento__numero {
-  color: var(--tema-texto);
-}
-
-.procedimento.is-active .procedimento__nome {
-  translate: var(--deslize) 0;
-}
-
-.procedimento.is-active .procedimento__area {
-  opacity: 0;
-}
-
-.procedimento.is-active .procedimento__midia {
-  clip-path: inset(0% 0% 0% 0%);
-}
-
+   ganha o traço champanhe e mostra a miniatura no lugar da área. Só do
+   tablet para cima: no celular a lista é só de nomes, sem destaque com o
+   scroll (pedido do usuário em 24/11/2026). */
 @media (min-width: 48em) {
   .procedimento {
     --miniatura: 4.5rem;
     grid-template-columns: 4rem minmax(0, 1fr) var(--miniatura);
+  }
+
+  .procedimento.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .procedimento.is-active .procedimento__numero {
+    color: var(--tema-texto);
+  }
+
+  .procedimento.is-active .procedimento__nome {
+    translate: var(--deslize) 0;
+  }
+
+  .procedimento.is-active .procedimento__area {
+    opacity: 0;
+  }
+
+  .procedimento.is-active .procedimento__midia {
+    clip-path: inset(0% 0% 0% 0%);
   }
 }
 
@@ -330,11 +332,13 @@
   }
 }
 
-/* ---- Celular (pedidos do usuário, 13 e 14/11/2026) ----------------------- */
+/* ---- Celular (pedidos do usuário, 13, 14 e 24/11/2026) ------------------- */
 /* Cabeçalho, foto e texto dos blocos centralizados. A lista de procedimentos
-   fica alinhada como no computador (nome à esquerda, área à direita, que dá
-   lugar à miniatura na linha ativa), só sem os números. Fica depois do bloco
-   do mouse para valer também numa janela estreita. */
+   fica só com os nomes, alinhados à esquerda: sem os números, sem a área
+   ("Rosto", "Sorriso"), sem a miniatura e sem o destaque da linha que passa
+   pelo meio da tela (deslize e traço champanhe), que não tem mais imagem
+   para mostrar. Fica depois do bloco do mouse para valer também numa janela
+   estreita. */
 @media (max-width: 47.999em) {
   .tratamentos__cabecalho,
   .tratamento__texto {
@@ -347,10 +351,13 @@
   }
 
   .procedimento {
-    grid-template-columns: minmax(0, 1fr) var(--miniatura);
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .procedimento__numero {
+  /* Sem display, a miniatura (loading="lazy") nem é baixada. */
+  .procedimento__numero,
+  .procedimento__area,
+  .procedimento__midia {
     display: none;
   }
 }

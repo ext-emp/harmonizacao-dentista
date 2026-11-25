@@ -80,6 +80,20 @@
   .sobre__lista li {
     justify-content: center;
   }
+
+  /* Cada item da formação numa linha só, com o ano (pedido do usuário em
+     24/11/2026): o corpo encolhe o quanto a largura pedir. 23,4 é a linha
+     mais longa ("Aperfeiçoamento em harmonização orofacial 2018", 22,7 × o
+     corpo, sem o espaço antes do ano) com uma folga para a fonte do Safari.
+     Piso de 12 px: só num celular de 320 px o ano ainda desce de linha.
+     Mudou o texto da formação? Meça de novo. */
+  .sobre__formacao {
+    container-type: inline-size;
+  }
+
+  .sobre__lista {
+    font-size: clamp(0.75rem, (100cqi - var(--esp-3)) / 23.4, 1em);
+  }
 }
 
 /* Do tablet em pé em diante: numa coluna só, o retrato 4:5 ocupava mais de

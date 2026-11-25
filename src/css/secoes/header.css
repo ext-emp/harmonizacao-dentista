@@ -9,6 +9,12 @@
   --header-linha: var(--cor-linha-clara);
   --header-botao-fundo: var(--cor-grafite);
   --header-botao-texto: var(--cor-porcelana);
+  /* Faixa acima da tela que o fundo do header cobre e que ele sobe a mais ao
+     se esconder. No Safari do iPhone, com a página rolada, a área da hora e
+     da bateria mostra o que está acima do topo da tela (até uns 62 px), e
+     --topo-seguro fica em 0: o header escondido (só -100%) aparecia ali, por
+     trás da hora. Fora do iPhone, essa faixa nunca aparece. */
+  --header-estouro: 5rem;
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
@@ -22,11 +28,13 @@
     color var(--dur-media) var(--ease-suave);
 }
 
-/* Fundo sólido só fora do topo da página (nada de vidro ou desfoque). */
+/* Fundo sólido só fora do topo da página (nada de vidro ou desfoque). Ele
+   passa do topo do header (--header-estouro): no iPhone, a área da hora fica
+   da cor do header, e não com a página passando por trás. */
 .header::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--header-estouro)) 0 0;
   background-color: var(--header-fundo);
   border-bottom: 1px solid var(--header-linha);
   transition:
@@ -41,7 +49,7 @@
 }
 
 .header--oculto {
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - var(--header-estouro)));
 }
 
 /* Sobre seções escuras (ligado pelo ScrollTrigger). */

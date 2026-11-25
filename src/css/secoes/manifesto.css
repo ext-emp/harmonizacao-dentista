@@ -150,6 +150,21 @@
   color: var(--tema-texto-2);
 }
 
+/* Celular (pedido do usuário em 24/11/2026): número em cima e texto embaixo,
+   centralizados, como o resto do celular. */
+@media (max-width: 47.999em) {
+  .numero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: var(--esp-3);
+    text-align: center;
+  }
+
+  .numero__rotulo {
+    padding-bottom: 0;
+  }
+}
+
 @media (min-width: 64em) {
   .numeros {
     grid-column: 3 / -1;

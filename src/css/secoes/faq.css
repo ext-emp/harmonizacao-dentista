@@ -121,15 +121,19 @@
   }
 }
 
-/* Equivalente no toque (pergunta no centro da tela). */
-.faq__item.is-active .faq__icone {
-  background-color: var(--cor-grafite);
-  border-color: var(--cor-grafite);
-  color: var(--cor-porcelana);
-}
+/* Equivalente no toque (pergunta no centro da tela). Só do tablet para
+   cima: no celular, a pergunta não se destaca com o scroll (pedido do
+   usuário em 24/11/2026). */
+@media (min-width: 48em) {
+  .faq__item.is-active .faq__icone {
+    background-color: var(--cor-grafite);
+    border-color: var(--cor-grafite);
+    color: var(--cor-porcelana);
+  }
 
-.faq__item.is-active .faq__pergunta-texto {
-  translate: 0.5rem 0;
+  .faq__item.is-active .faq__pergunta-texto {
+    translate: 0.5rem 0;
+  }
 }
 
 /* Celular (pedidos do usuário, 13 e 14/11/2026): só o cabeçalho no centro;

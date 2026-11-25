@@ -6,9 +6,10 @@
 //  carrossel (setas), cursor ("Arraste", "Ver", link), imagem da
 //  lista de procedimentos seguindo o cursor, FAQ (abrir e fechar) e a roda
 //  da experiência (um gesto, um passo).
-//  Celular (toque emulado pelo CDP): arrastar perto da linha move o slider;
-//  arrastar no resto da foto passa o carrossel; arrastar na vertical rola a
-//  página; equivalentes de toque (.is-active).
+//  Celular (toque emulado pelo CDP): arrastar perto da linha move o slider,
+//  mesmo na diagonal (sem rolar a página); arrastar no resto da foto passa o
+//  carrossel; arrastar na vertical rola a página; equivalentes de toque
+//  (.is-active).
 //
 // Uso: node scripts/testar-interacoes.mjs [--saida capturas/interacoes] [--reduzido]
 // ---------------------------------------------------------------------------
@@ -346,8 +347,22 @@ const posicao = (pagina, i = 0) =>
   conferir('toque: o carrossel encaixa no segundo card', card === 2, card);
   await salvar('02-toque-carrossel');
 
+  // Arrasto na horizontal com o dedo desviando para baixo: no Safari do
+  // iPhone, o desvio começava a rolar a página e travava o slider
+  // (comparador.js). O slider tem que ir até o fim, com a página parada.
   const card2 = await pagina.locator('[data-comparador]').nth(1).boundingBox();
-  await arrastar(card2.x + card2.width * 0.5, card2.y + card2.height * 0.7, card2.x + card2.width * 0.5, card2.y + card2.height * 0.7 - 320, 12);
+  const posicao2 = () => pagina.evaluate(() => parseFloat(document.querySelectorAll('[data-comparador]')[1].style.getPropertyValue('--posicao')));
+  await espera(2500); // o vaivém de apresentação do segundo card termina
+  const antesDiagonal = { ...(await estado()), posicao2: await posicao2() };
+  const yDiagonal = card2.y + card2.height * 0.55;
+  const xLinha = card2.x + (card2.width * antesDiagonal.posicao2) / 100;
+  await arrastar(xLinha, yDiagonal, xLinha + card2.width * 0.3, yDiagonal + 70, 14);
+  const depoisDiagonal = { ...(await estado()), posicao2: await posicao2() };
+  conferir('toque: arrasto na diagonal sobre a linha move o slider até o fim', depoisDiagonal.posicao2 > 75, `${antesDiagonal.posicao2} -> ${depoisDiagonal.posicao2.toFixed(1)}`);
+  conferir('toque: e a página não rola com o desvio', Math.abs(depoisDiagonal.scrollY - antesDiagonal.scrollY) <= 1, `${antesDiagonal.scrollY} -> ${depoisDiagonal.scrollY}`);
+
+  const xLinha2 = card2.x + (card2.width * depoisDiagonal.posicao2) / 100;
+  await arrastar(xLinha2, card2.y + card2.height * 0.7, xLinha2, card2.y + card2.height * 0.7 - 320, 12);
   const depoisVertical = await estado();
   conferir('toque: arrastar na vertical rola a página (até sobre a linha)', depoisVertical.scrollY > depoisFoto.scrollY + 150, `${depoisFoto.scrollY} -> ${depoisVertical.scrollY}`);
 

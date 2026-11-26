@@ -4,7 +4,7 @@
 // O build espalha esses dados pelo HTML (header, contato, rodapé, marcas nas
 // fotos, SEO e dados estruturados).
 //
-// FICTÍCIO: CRO, WhatsApp escrito, endereço e horários são inventados, para o
+// FICTÍCIO: CRO, endereço e horários são inventados, para o
 // site parecer pronto enquanto os dados reais não chegam (pedido do usuário
 // em 01/11/2026). A lista de tudo que é fictício no site está em
 // CONTEUDO-PENDENTE.md. Troque pelos reais e mude `ficticio` para false.
@@ -27,13 +27,11 @@ export const doutor = {
 
   whatsapp: {
     // Só números, com DDI e DDD. Exemplo: '5551999999999'.
-    // FICTÍCIO: o mesmo número inventado da exibição, posto nos links a pedido
-    // do usuário (02/11/2026). Antes de publicar, troque pelo real: com este,
-    // os botões abrem a conversa com um número que pode ser de um desconhecido.
+    // Número real, passado pelo usuário em 26/11/2026 (wa.me/5551981940043).
     // Vazio, o link abre o WhatsApp sem destinatário.
-    numero: '5551997142083',
-    // Como o número aparece escrito no site (vira link para a conversa). FICTÍCIO.
-    exibicao: '(51) 99714-2083',
+    numero: '5551981940043',
+    // Como o número aparece escrito no site (vira link para a conversa).
+    exibicao: '(51) 98194-0043',
     // Mensagem que já chega escrita na conversa.
     mensagem: 'Olá, Dr. Henrique. Gostaria de agendar uma avaliação.',
   },

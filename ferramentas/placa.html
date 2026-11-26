@@ -56,60 +56,35 @@
         font-style: italic;
       }
 
-      /* Open Graph */
+      /* Open Graph: só o monograma HM, no traço do favicon, centralizado
+         (sobrevive ao recorte quadrado de algumas redes). O nome e a
+         descrição já aparecem no texto do cartão. */
       .og {
         position: absolute;
         inset: 0;
         display: grid;
-        grid-template-columns: 1fr 440px;
-        align-items: center;
-        padding: 0 64px 0 80px;
+        place-items: center;
         background: #f3efe8;
-        color: #161513;
       }
       .og__monograma {
-        width: 96px;
-        height: 64px;
-        margin-bottom: 32px;
-      }
-      .og__nome {
-        font-family: var(--fonte-titulo);
-        font-size: 96px;
-        line-height: 0.92;
-        letter-spacing: -0.03em;
-      }
-      .og__linha {
-        margin-top: 30px;
-        font-size: 22px;
-        line-height: 1.45;
-        color: #645e55;
-      }
-      .og__perola {
-        width: 440px;
-        height: 440px;
+        width: 390px;
+        height: 260px;
       }
     </style>
   </head>
   <body>
     <div id="raiz"></div>
     <script type="module">
-      import { doutor } from '/src/dados/doutor.js';
-
       const p = new URLSearchParams(location.search);
       const raiz = document.getElementById('raiz');
 
       if (p.get('tipo') === 'og') {
         raiz.innerHTML = `
           <div class="og">
-            <div>
-              <svg class="og__monograma" viewBox="0 0 60 40" fill="none" stroke="#161513" stroke-linecap="square">
-                <path d="M7 6v28M7 20h17M24 6v28M24 6l14 23 14-23v28" stroke-width="1.3"/>
-                <path d="M3.5 6h7M3.5 34h7M20.5 6h3.5M20.5 34h7M52 6h3.5M48.5 34h7" stroke-width="0.9"/>
-              </svg>
-              <p class="og__nome">${doutor.tratamento} ${doutor.nome}</p>
-              <p class="og__linha">${doutor.profissao} · ${doutor.endereco.cidade}/${doutor.endereco.uf}<br>Harmonização orofacial e lentes de contato dental</p>
-            </div>
-            <img class="og__perola" src="/img/hero/perola-800.webp" alt="">
+            <svg class="og__monograma" viewBox="0 0 60 40" fill="none" stroke="#161513" stroke-linecap="square">
+              <path d="M7 6v28M7 20h17M24 6v28M24 6l14 23 14-23v28" stroke-width="3.4"/>
+              <path d="M3.5 6h7M3.5 34h7M20.5 6h3.5M20.5 34h7M52 6h3.5M48.5 34h7" stroke-width="2.6"/>
+            </svg>
           </div>`;
       } else {
         const lado = p.get('lado') === 'depois' ? 'depois' : 'antes';

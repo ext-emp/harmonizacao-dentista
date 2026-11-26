@@ -77,8 +77,10 @@ export function metaSocial(c) {
   const titulo = `${c.nomeCompleto} · Cirurgião-dentista em Novo Hamburgo/RS`;
   const descricao = 'Harmonização orofacial e lentes de contato dental com naturalidade, em Novo Hamburgo/RS.';
   const base = c.site.temUrl ? c.site.url : '';
-  const imagem = `${escapar(base)}/og-imagem.jpg`;
-  const alt = `Monograma HM e o nome ${escapar(c.nomeCompleto)}`;
+  // ?v= muda a URL quando a imagem muda: WhatsApp e Facebook guardam a prévia
+  // pela URL da imagem. Suba o número sempre que trocar public/og-imagem.jpg.
+  const imagem = `${escapar(base)}/og-imagem.jpg?v=2`;
+  const alt = `Monograma HM de ${escapar(c.nomeCompleto)}`;
   const linhas = [
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="pt_BR" />`,

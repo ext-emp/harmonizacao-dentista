@@ -41,14 +41,14 @@ O que ainda depende do doutor está em `CONTEUDO-PENDENTE.md`, com o lugar de ca
 - **Antes e depois:** a lista fica em `src/dados/casos.js`. Um caso real leva `provisorio: false` e `autorizacaoPorEscrito: true`; sem a autorização marcada, o build para com um aviso. Os casos de hoje são fotos de banco, `provisorio: true`, só para a demonstração: com `ficticio: false` em `src/dados/doutor.js`, o build para até eles serem trocados pelos do doutor. As fotos são `fotos/casos/<id>-antes.jpg` e `fotos/casos/<id>-depois.jpg`.
 - **Textos:** direto no HTML de cada seção, em `src/secoes/`.
 - **Fotos:** substitua o arquivo em `fotos/` mantendo o nome e rode `npm run imagens` (o `npm run build` também roda). O script recorta no centro e gera as versões AVIF e WebP em `public/img/`. As provisórias não têm marca na tela (a lista está no `CONTEUDO-PENDENTE.md`): ao trocar uma, ajuste o `alt`. As provisórias de agora são, em boa parte, fotos de banco do Unsplash (autor e link de cada uma em `docs/creditos-imagens.md`); `node scripts/buscar-unsplash.mjs "<busca>"` monta uma folha de contato para escolher outras.
-- **Prévia do link (WhatsApp, Instagram, Facebook):** `public/og-imagem.jpg`, 1200 × 630 px, trocada direto no lugar (não passa pelo `npm run imagens`).
+- **Prévia do link (WhatsApp, Instagram, Facebook):** `public/og-imagem.jpg`, 1200 × 630 px, trocada direto no lugar (não passa pelo `npm run imagens`). Hoje é só o monograma HM, gerada com `node scripts/gerar-provisorias.mjs og-imagem`. Ao trocar a imagem, suba o `?v=` da URL em `vite/geradores.js` (`metaSocial`), senão o WhatsApp e o Facebook continuam mostrando a prévia antiga do cache.
 
 Com `npm run dev` ligado, a página recarrega sozinha ao salvar um dado ou uma seção, e depois de cada `npm run imagens`.
 
 ## Publicar (Vercel ou Netlify)
 
 1. Preencha `site.url` em `src/dados/doutor.js` com o domínio definitivo (com `https://` e sem barra no fim). Sem ele, o build não gera o canonical, o `sitemap.xml` nem as URLs absolutas do Open Graph e dos dados estruturados (e avisa no fim do `npm run build`). O `robots.txt` e o `sitemap.xml` saem sozinhos no `dist/`, a partir desse domínio.
-2. Troque os dados fictícios pelos reais (lista em `CONTEUDO-PENDENTE.md`) e mude `ficticio` para `false` em `src/dados/doutor.js`. O número do WhatsApp dos botões também é inventado. O retrato do hero e do Sobre é de banco de imagens e **não pode ir ao ar**; as demais fotos de banco também saem quando chegarem as do consultório.
+2. Troque os dados fictícios pelos reais (lista em `CONTEUDO-PENDENTE.md`) e mude `ficticio` para `false` em `src/dados/doutor.js`. O retrato do hero e do Sobre é de banco de imagens e **não pode ir ao ar**; as demais fotos de banco também saem quando chegarem as do consultório.
 3. Na Vercel ou na Netlify, importe o repositório com o comando de build `npm run build` e a pasta de publicação `dist`, em Node 20.19 ou mais novo (na Netlify, a variável `NODE_VERSION`, se o padrão for mais antigo). Não há outra variável de ambiente nem servidor.
 
 ## Testes

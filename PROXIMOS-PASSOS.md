@@ -162,5 +162,5 @@ O `capturar-jornada.mjs` sempre inclui a posição final (o rodapé) como últim
   node scripts/resumo-lighthouse.mjs capturas/lighthouse/mobile.report.json
   ```
 
-- **O que depende do doutor:** `CONTEUDO-PENDENTE.md` (CRO, WhatsApp, endereço, horários, textos clínicos, formação e todas as fotos). A foto do hero (`fotos/hero/doutor-capa.png`) é de banco de imagens e não pode ir ao ar.
+- **O que depende do doutor:** `CONTEUDO-PENDENTE.md` (CRO, endereço, horários, textos clínicos, formação e todas as fotos). A foto do hero (`fotos/hero/doutor-capa.png`) é de banco de imagens e não pode ir ao ar.
 - **Publicar** na Vercel ou na Netlify: só quando o usuário pedir.
